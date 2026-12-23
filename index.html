@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyung Gu Han, studio work</title>
+<meta name="description" content="Architecture portfolio of Hyung Gu Han, M.Arch II at SCI-Arc, Los Angeles. Low Ground, The Last Archive and Woven Void.">
+<meta property="og:title" content="Hyung Gu Han">
+<meta property="og:description" content="Architecture portfolio of Hyung Gu Han, M.Arch II at SCI-Arc, Los Angeles. Low Ground, The Last Archive and Woven Void.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2226%22%20fill%3D%22%230e0c0f%22/%3E%3Cpath%20fill%3D%22%23eceaec%22%20transform%3D%22translate%2818.5%2050%29%22%20d%3D%22M100%2025L113%2025L113%200L50%200L50%2043.5L13%2043.5L13%200L0%200L0%20100L13%20100L13%2056.5L50%2056.5L50%20100L113%20100L113%2056.5L150%2056.5L150%20100L163%20100L163%200L150%200L150%2043.5L80%2043.5L80%2056.5L100%2056.5L100%2087L63%2087L63%2013L100%2013Z%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0c0f}
+a{color:#eceaec}a:hover{color:#ffffff}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
+.atlas{background:#0e0c0f url(img/atlas.jpg) center/cover}
+.tiles{display:grid;grid-template-columns:13.5fr 16.5fr 17fr 15fr 18fr 20fr;grid-template-rows:17fr 19fr 21.5fr 16.5fr 14fr 12fr}
+.tile{transition:background-color .45s ease}
+.reveal{transition:opacity .25s ease;pointer-events:none}
+@media (hover:none) and (pointer:coarse){.reveal{opacity:1!important}}
+.mono{filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
+.cells:hover .mono{filter:none}
+.neg{filter:grayscale(1) invert(1)}
+.hue{filter:invert(1) hue-rotate(180deg)}
+.dim{filter:grayscale(1) invert(1) brightness(2)}
+.big{aspect-ratio:3/2}
+.cells{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:1px}
+.phone{display:none}
+@media(max-width:760px){.map{aspect-ratio:4/5!important}.desk{display:none!important}.phone{display:block}.cells{display:block}.cells>*{margin-bottom:1px}.sub{aspect-ratio:16/9}.row{flex-direction:column}.row>*{flex:none!important}}
+@media(prefers-reduced-motion:reduce){.tile,.mono,.reveal{transition:none}}
+</style>
+</head>
+<body>
+<div id="site"></div>
+<template id="page">
+<div ref="{{topRef}}" style="background: #0e0c0f; color: #eceaec; font-family: 'Commissioner', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+<header style="display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: center; padding: 8px clamp(18px, 3.4vw, 48px); border-bottom: 1px solid #5b585d">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><h1 style="margin: 0; display: flex; align-items: center; gap: clamp(10px, 2.6vw, 14px); height: 44px"><svg viewBox="0 0 163 100" role="img" aria-label="Hyung Gu Han" style="display: block; width: 55px; height: 34px; flex: none"><path d="M100 25L113 25L113 0L50 0L50 43.5L13 43.5L13 0L0 0L0 100L13 100L13 56.5L50 56.5L50 100L113 100L113 56.5L150 56.5L150 100L163 100L163 0L150 0L150 43.5L80 43.5L80 56.5L100 56.5L100 87L63 87L63 13L100 13Z" fill="currentColor"></path></svg></h1></sc-if><sc-if value="{{isProject}}" hint-placeholder-val="{{ false }}"><button onClick="{{goHome}}" style="display: flex; align-items: center; gap: clamp(10px, 2.6vw, 14px); font-weight: 500; font-size: 18px; min-height: 44px"><svg viewBox="0 0 163 100" role="img" aria-label="Hyung Gu Han" style="display: block; width: 55px; height: 34px; flex: none"><path d="M100 25L113 25L113 0L50 0L50 43.5L13 43.5L13 0L0 0L0 100L13 100L13 56.5L50 56.5L50 100L113 100L113 56.5L150 56.5L150 100L163 100L163 0L150 0L150 43.5L80 43.5L80 56.5L100 56.5L100 87L63 87L63 13L100 13Z" fill="currentColor"></path></svg></button></sc-if>
+<nav style="display: flex; gap: clamp(14px, 4vw, 28px)">
+<button onClick="{{goWork}}" style="min-height: 44px">Work</button>
+<button onClick="{{goAbout}}" style="min-height: 44px">About</button>
+</nav>
+</header>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<main>
+<section class="atlas map" onMouseLeave="{{rest}}" style="position: relative; aspect-ratio: 16 / 9.3; overflow: hidden">
+<div class="tiles" aria-hidden="true" style="position: absolute; inset: 0">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="36"><div class="tile" style="background-color: {{t.bg}}; border-right: 1px solid {{t.line}}; border-bottom: 1px solid {{t.line}}"></div></sc-for>
+</div>
+<svg class="desk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><line x1="{{s.x}}" y1="{{s.y}}" x2="{{s.lx}}" y2="{{s.y}}" stroke="#eceaec" stroke-width="1.5" vector-effect="non-scaling-stroke" class="reveal" style="opacity: {{s.show}}"></line></sc-for></svg>
+<sc-for list="{{sites}}" as="s" hint-placeholder-count="3">
+<span class="desk" aria-hidden="true" style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #ffffff"></span>
+<span class="chip desk reveal" aria-hidden="true" style="position: absolute; left: {{s.lx}}%; top: {{s.y}}%; transform: translateY(-50%); opacity: {{s.show}}; background: #eceaec; color: #0e0c0f; padding: 8px 16px 10px"><span style="display: block; font-size: clamp(20px, 2.1vw, 34px); line-height: 1.15; white-space: nowrap">{{s.title}}</span><span style="display: block; font-size: 14px">{{s.kind0}}, {{s.term}}</span></span>
+<button class="site desk" onClick="{{s.open}}" onMouseEnter="{{s.enter}}" onFocus="{{s.enter}}" aria-label="Open {{s.title}}" style="position: absolute; left: {{s.zl}}%; top: {{s.zt}}%; width: {{s.zw}}%; height: {{s.zh}}%"></button>
+</sc-for>
+<div style="position: absolute; left: clamp(18px, 3.4vw, 48px); bottom: clamp(18px, 3vw, 44px)">
+<p class="desk" aria-live="polite" style="margin: 0; font-size: clamp(18px, 1.75vw, 28px); line-height: 1.3; font-weight: 300"><sc-if value="{{hovering}}" hint-placeholder-val="{{ false }}"><span style="display: block">{{active.coord}}</span><span style="display: block">{{active.place}}</span></sc-if><sc-if value="{{resting}}" hint-placeholder-val="{{ true }}"><sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><span style="display: block">{{s.place}}</span></sc-for></sc-if></p>
+</div>
+</section>
+
+<section class="phone">
+<sc-for list="{{sites}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.open}}" style="display: block; width: 100%; padding: 16px 18px; border-bottom: 1px solid #5b585d"><span style="display: block; font-size: 26px; line-height: 1.2">{{s.title}}</span><span style="display: block; color: #bdb9be">{{s.coord}}<br>{{s.place}}</span><span style="display: block; color: #bdb9be">{{s.kind0}}, {{s.term}}</span></button>
+</sc-for>
+</section>
+
+<div ref="{{workRef}}" style="background: #5b585d; border-top: 1px solid #5b585d">
+<sc-for list="{{sites}}" as="s" hint-placeholder-count="3">
+<button class="cells" onClick="{{s.open}}" aria-label="Open {{s.title}}" style="width: 100%; margin-bottom: 1px">
+<span class="big" style="display: block; grid-column: {{s.ca}}; grid-row: 1 / 3; overflow: hidden; background: #0e0c0f"><img class="mono" src="{{s.a}}" alt="{{s.title}}" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+<span style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px; grid-column: {{s.cb}}; grid-row: 1; background: #0e0c0f; padding: clamp(20px, 2.4vw, 36px)">
+<span style="display: block; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -0.01em">{{s.title}}</span>
+<span style="display: block"><span style="display: block; font-size: 17px; max-width: 38ch">{{s.line}}</span><span style="display: block; margin-top: 14px; color: #bdb9be">{{s.coord}}<br>{{s.kind}}, {{s.term}}</span></span>
+</span>
+<span class="sub" style="display: block; position: relative; grid-column: {{s.cb}}; grid-row: 2; background: #0e0c0f; overflow: hidden"><img class="{{s.bc}}" src="{{s.b}}" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"></span>
+</button>
+</sc-for>
+</div>
+
+<section ref="{{aboutRef}}" class="atlas" style="position: relative; background-position: 50% 82%; background-size: 180%">
+<div style="background: rgba(14, 12, 15, 0.84); padding: clamp(56px, 8vw, 120px) clamp(18px, 3.4vw, 48px)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+<h2 style="flex: 1 1 340px; margin: 0; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.1; font-weight: 400; letter-spacing: -0.01em">I want to use 3D printing to build with more precision and less waste.</h2>
+<div style="flex: 1 1 340px; max-width: 62ch; font-size: 17px">
+<p style="margin: 0 0 16px">I am a graduate student in the M.Arch II program at SCI-Arc in Los Angeles. My work looks at how new fabrication tools can change the way we build while using fewer resources.</p>
+<p style="margin: 0 0 28px">Before SCI-Arc I worked in Korea. On the Seoul Special School interior project I used fiber panels made from recycled clothing, a durable finish that also lowered the construction cost.</p>
+<p style="margin: 0"><strong style="font-weight: 500">Contact</strong><br>[YOUR EMAIL]<br>Los Angeles, California</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isProject}}" hint-placeholder-val="{{ false }}">
+<main>
+<section class="atlas" style="background-size: 260%; background-position: {{cur.bp}}; border-bottom: 1px solid #5b585d">
+<div style="background: linear-gradient(rgba(14, 12, 15, 0.12), rgba(14, 12, 15, 0.86)); padding: clamp(120px, 19vw, 290px) clamp(18px, 3.4vw, 48px) 40px">
+<h1 style="margin: 0; font-size: clamp(42px, 7vw, 104px); line-height: 1; font-weight: 400; letter-spacing: -0.02em">{{cur.title}}</h1>
+<p style="margin: 18px 0 0; font-size: clamp(17px, 1.6vw, 23px); font-weight: 300">{{cur.coord}}<br>{{cur.place}}</p>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px 72px; padding: 48px clamp(18px, 3.4vw, 48px) 64px">
+<div style="flex: 1 1 280px; max-width: 420px"><p style="margin: 0 0 14px"><strong style="font-weight: 500">{{cur.kind}}</strong><br>{{cur.term}}</p><p style="margin: 0 0 14px">Instructor: {{cur.by}}</p><p style="margin: 0">{{cur.team}}</p></div>
+<div style="flex: 2 1 420px; max-width: 68ch; font-size: 18px"><p style="margin: 0 0 20px; font-size: 24px; line-height: 1.35">{{cur.line}}</p><sc-for list="{{cur.text}}" as="t" hint-placeholder-count="3"><p style="margin: 0 0 16px">{{t}}</p></sc-for></div>
+</section>
+<section style="background: #5b585d; border-top: 1px solid #5b585d; border-bottom: 1px solid #5b585d">
+<sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="5">
+<div class="row" style="display: flex; gap: 1px; margin-bottom: 1px">
+<sc-for list="{{r.items}}" as="im" hint-placeholder-count="2">
+<figure style="margin: 0; flex: {{im.r}} 1 0px; min-width: 0; background: #0e0c0f"><img class="{{im.cls}}" src="{{im.u}}" alt="{{im.cap}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: {{im.r}}"><figcaption style="padding: 10px 14px 14px; font-size: 14px; color: #d3d0d4">{{im.cap}}</figcaption></figure>
+</sc-for>
+</div>
+</sc-for>
+</section>
+<button onClick="{{next.open}}" style="display: block; width: 100%; padding: 52px clamp(18px, 3.4vw, 48px) 60px"><span style="display: block; color: #bdb9be">Next site, {{next.coord}}</span><span style="display: block; font-size: clamp(32px, 4.6vw, 70px); line-height: 1.1; letter-spacing: -0.01em">{{next.title}}</span></button>
+</main>
+</sc-if>
+
+<footer style="border-top: 1px solid #5b585d; padding: 20px clamp(18px, 3.4vw, 48px); font-size: 14px; color: #bdb9be">© 2026 Hyung Gu Han</footer>
+</div>
+</template>
+<script>
+/* Small renderer: fills the template below and updates only what changed. */
+class DCLogic{constructor(p){this.props=p;this.state={}}setState(s,cb){const ch=Object.keys(s).some(k=>s[k]!==this.state[k]);Object.assign(this.state,s);if(ch)draw();cb&&cb()}}
+const EV={onclick:'click',onmouseenter:'mouseenter',onfocus:'focus',onmouseleave:'mouseleave'};
+const val=(s,k)=>k.split('.').reduce((o,x)=>o==null?o:o[x],s);
+const fill=(t,s)=>t.replace(/\{\{\s*(.*?)\s*\}\}/g,(_,k)=>val(s,k)??'');
+function make(n,s,out){
+ if(n.nodeType===3){out.append(fill(n.data,s));return}
+ if(n.nodeType!==1)return;const t=n.localName,key=a=>n.getAttribute(a).slice(2,-2).trim();
+ if(t==='sc-for'){for(const x of val(s,key('list'))||[])for(const c of n.childNodes)make(c,{...s,[n.getAttribute('as')]:x},out);return}
+ if(t==='sc-if'){if(val(s,key('value')))for(const c of n.childNodes)make(c,s,out);return}
+ const e=document.importNode(n,false);e._ev={};
+ for(const a of [...n.attributes]){
+  if(EV[a.name]){e.removeAttribute(a.name);e._ev[EV[a.name]]=val(s,key(a.name));continue}
+  if(a.name==='ref'){e._ref=val(s,key('ref'));e.removeAttribute('ref');continue}
+  if(a.value.includes('{{'))e.setAttribute(a.name,fill(a.value,s))}
+ for(const c of n.childNodes)make(c,s,e);out.append(e)}
+function wire(e){if(e.nodeType!==1)return;if(e._ref)e._ref.current=e;for(const k in e._ev)e.addEventListener(k,x=>e._ev[k](x));e.childNodes.forEach(wire)}
+function patch(a,b){
+ if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+ for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+ for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+ if(b._ref){a._ref=b._ref;b._ref.current=a}a._ev=b._ev;kids(a,b)}
+function kids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
+ B.forEach((n,i)=>{const o=A[i];if(!o){a.append(n);wire(n)}else if(o.nodeName!==n.nodeName||Object.keys(o._ev||{}).join()!==Object.keys(n._ev||{}).join()){o.replaceWith(n);wire(n)}else patch(o,n)});
+ A.slice(B.length).forEach(n=>n.remove())}
+let app,root,tpl,page,popping=false;
+/* Browser Back and Forward buttons, and a link for each project */
+const idOf=o=>o===null?'':PF.projects[o].id,fromHash=()=>{const i=PF.projects.findIndex(p=>'#'+p.id===location.hash);return i<0?null:i};
+addEventListener('popstate',()=>{popping=true;app.setState({open:fromHash()});popping=false;scrollTo(0,0)});
+function draw(){const f=document.createElement('div'),v=app.renderVals();for(const c of tpl.childNodes)make(c,v,f);if(page!==app.state.open){if(page!==undefined&&!popping)try{history.pushState(null,'',app.state.open===null?'#work':'#'+idOf(app.state.open))}catch(e){};page=app.state.open;root.replaceChildren(...f.childNodes);root.childNodes.forEach(wire)}else kids(root,f)}
+</script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { open: null, hover: null };
+this.top = { current: null }; this.work = { current: null }; this.about = { current: null };
+}
+go(id, ref) {
+this.setState({ open: id, hover: null }, () => {
+const el = ref && ref.current;
+if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+});
+}
+renderVals() {
+const pf = window.PF || { projects: [] };
+const at = {
+bath: { zl: 0, zt: 17, zw: 47, zh: 40.5, x: 21, y: 34, lx: 31.5, coord: '34°04′ N, 118°15′ W', bp: '0% 22%', a: 'bath1', b: 'bath13', rows: [['bath1', 'bath2'], ['bath7', 'bath10'], ['bath8'], ['bath3', 'bath11'], ['bath6', 'bath4'], ['bath13'], ['bath12', 'bath5'], ['bath9']] },
+media: { zl: 47, zt: 17, zw: 33, zh: 40.5, x: 56.7, y: 47, lx: 66, coord: '40°45′ N, 74°00′ W', bp: '70% 36%', a: 'med1', b: 'med9', rows: [['med13'], ['med1', 'med4'], ['med17'], ['med10', 'med11'], ['med14', 'med15'], ['med23', 'med24'], ['med16'], ['med20', 'med19'], ['med18', 'med9'], ['med21', 'med22'], ['med12', 'med25'], ['med8', 'med7'], ['med2', 'med3', 'med5', 'med6']] },
+weave: { zl: 30, zt: 57.5, zw: 50, zh: 30.5, x: 51.5, y: 78, lx: 60, coord: '34°05′ N, 118°14′ W', bp: '52% 88%', a: 'wea3', b: 'wea7', rows: [['wea1', 'wea3'], ['wea2', 'wea5', 'wea6', 'wea11'], ['wea7'], ['wea8', 'wea9', 'wea12'], ['wea10']] }
+};
+const neg = ['bath8', 'bath13', 'bath9', 'bath5', 'med7', 'med9', 'wea7', 'wea8', 'wea9', 'wea10', 'wea11'];
+const hue = ['med17', 'med18'];
+const dim = ['med14', 'med15', 'med16', 'med7', 'wea7', 'wea8', 'wea9', 'wea11'];
+const cls = (k) => (hue.includes(k) ? 'hue' : dim.includes(k) ? 'dim' : neg.includes(k) ? 'neg' : '');
+const lit = [[6, 7, 8, 12, 13, 14], [9, 10, 15, 16], [20, 21, 22, 26, 27, 28]];
+const h = this.state.hover, o = this.state.open;
+const sites = pf.projects.map((p, i) => {
+const s = at[p.id], get = (k) => p.imgs.find((m) => m.k === k), b = get(s.b);
+return { ...p, ...s, show: i === h ? '1' : '0', kind0: p.kind.split(',')[0], a: get(s.a).u, b: b.u, bc: cls(s.b),
+ca: i % 2 ? '6 / 13' : '1 / 8', cb: i % 2 ? '1 / 6' : '8 / 13',
+open: () => this.go(i, this.top), enter: () => this.setState({ hover: i }),
+rows: s.rows.map((r) => ({ items: r.map((k) => { const m = get(k); return { ...m, r: (m.w / m.h).toFixed(3), cls: cls(k) }; }) })) };
+});
+const tiles = Array.from({ length: 36 }, (_, i) => {
+const on = h !== null && lit[h].includes(i), corner = i === 24 || i === 25 || i === 30 || i === 31;
+const v = ((i * 37) % 11) / 11;
+const a = corner ? 0.8 : on ? 0.06 + v * 0.16 : (h === null ? 0.2 : 0.42) + v * 0.32;
+return { bg: `rgba(14, 12, 15, ${a.toFixed(2)})`, line: on ? 'rgba(236, 234, 236, 0.62)' : 'rgba(236, 234, 236, 0.24)' };
+});
+const has = o !== null && sites[o];
+return {
+topRef: this.top, workRef: this.work, aboutRef: this.about, tiles, sites, active: sites[h] || {}, hovering: h !== null, resting: h === null, rest: () => this.setState({ hover: null }),
+cur: has || { rows: [], text: [] }, isHome: !has, isProject: !!has, next: has ? sites[(o + 1) % sites.length] : {},
+goHome: () => this.go(null, this.top), goWork: () => this.go(null, this.work), goAbout: () => this.go(null, this.about)
+};
+}
+}
+
+</script>
+<script>window.PF={"projects":[{"id":"bath","title":"Low Ground","kind":"Vertical Studio","term":"Fall 2026","place":"1233 W Sunset Blvd, Los Angeles","by":"Coy Howard","team":"","line":"A public bath house between two hills, dark outside and warm within.","text":["The site is the low ground between two hills. Angelino Heights rises to the west of Sunset Boulevard and Victor Heights to the east. Between them, a vacant wedge narrows to a point where Everett Street meets the road.","The project places a public bath house in that gap. Three stories step back from the boulevard and into the slope, wrapped in long dark bands that slide past each other and open into thin windows.","Inside, the building turns light and warm. A spiral stair ties the three levels together, and the height of a room changes as people cross it."],"imgs":[{"k":"bath1","u":"img/bath1.jpg","cap":"View from Sunset Boulevard","w":1700,"h":1132},{"k":"bath2","u":"img/bath2.jpg","cap":"Foot bath, looking out over the neighborhood","w":1700,"h":1132},{"k":"bath7","u":"img/bath7.jpg","cap":"Upper plan, shared rooms around a long curved pool","w":1700,"h":890},{"k":"bath10","u":"img/bath10.jpg","cap":"Faceted wing","w":1111,"h":1700},{"k":"bath8","u":"img/bath8.jpg","cap":"Long section","w":1700,"h":705},{"k":"bath13","u":"img/bath13.jpg","cap":"Cross section into the slope","w":1700,"h":705},{"k":"bath6","u":"img/bath6.jpg","cap":"Lower plan, two wings and a passage","w":1700,"h":890},{"k":"bath4","u":"img/bath4.jpg","cap":"Curved wing","w":1231,"h":1700},{"k":"bath3","u":"img/bath3.jpg","cap":"Rest lounge around the light well","w":1700,"h":1132},{"k":"bath11","u":"img/bath11.jpg","cap":"Meditation room","w":1700,"h":1132},{"k":"bath12","u":"img/bath12.jpg","cap":"Gym","w":1700,"h":1132},{"k":"bath5","u":"img/bath5.jpg","cap":"Site plan","w":1700,"h":1131},{"k":"bath9","u":"img/bath9.jpg","cap":"Site section, Angelino Heights to Victor Heights","w":1700,"h":215}]},{"id":"media","title":"The Last Archive","kind":"Design Studio II, Generative Morphologies","term":"Spring 2026","place":"Hudson Yards, New York","by":"Jackilin Hah Bloom, Damjan Jovanovic, Elena Manferdini","team":"With Sungmin Jung and Henry Gleeson","line":"A vertical media museum that treats data as a physical commodity with its own architecture.","text":["The Last Archive is a media museum that explores the tension between the digital archive and the urban public, and it stands as a monument in Hudson Yards. At its core are the data stacks, vertical volumes built to store digital media and optimized for machines rather than people.","Sculptural waves support and elevate the towers. They lift the archive above the city, reach out to the High Line, and become a public park where they meet the ground.","The facade holds cylinders of bioluminescent algae that glow blue when air moves through them. It draws water from Hudson Yards, purifies it and recycles it through the building."],"imgs":[{"k":"med1","u":"img/med1.jpg","cap":"Site model","w":1700,"h":927},{"k":"med4","u":"img/med4.jpg","cap":"Media projected on the waves at night","w":1262,"h":1700},{"k":"med2","u":"img/med2.jpg","cap":"Aerial view, Hudson Yards","w":608,"h":798},{"k":"med3","u":"img/med3.jpg","cap":"Model, the wave wrapping the stacks","w":1258,"h":1700},{"k":"med5","u":"img/med5.jpg","cap":"Interior, pool below the stacks","w":1262,"h":1700},{"k":"med6","u":"img/med6.jpg","cap":"Interior, light through the wave","w":1262,"h":1700},{"k":"med8","u":"img/med8.jpg","cap":"Site map, Hudson Yards","w":1660,"h":1118},{"k":"med7","u":"img/med7.jpg","cap":"Diagram, movement from the High Line","w":1480,"h":980},{"k":"med9","u":"img/med9.jpg","cap":"Structural chunk of the algae facade","w":1700,"h":1097},{"k":"med10","u":"img/med10.jpg","cap":"White site model, view along the High Line","w":1700,"h":956},{"k":"med11","u":"img/med11.jpg","cap":"White site model, view from the rail yards","w":1700,"h":946},{"k":"med12","u":"img/med12.jpg","cap":"Interior, projected butterflies and falling water","w":1700,"h":1019},{"k":"med13","u":"img/med13.jpg","cap":"Exterior at dusk","w":1700,"h":1019},{"k":"med14","u":"img/med14.jpg","cap":"Ground level plan","w":2000,"h":1125},{"k":"med15","u":"img/med15.jpg","cap":"Upper level plan","w":2000,"h":1125},{"k":"med16","u":"img/med16.jpg","cap":"Section","w":2000,"h":1125},{"k":"med17","u":"img/med17.jpg","cap":"Exploded axonometric, path from the High Line","w":2000,"h":1125},{"k":"med18","u":"img/med18.jpg","cap":"Server units, algae tubes and water system","w":2000,"h":1294},{"k":"med19","u":"img/med19.jpg","cap":"View up between the data stacks","w":1700,"h":1009},{"k":"med20","u":"img/med20.jpg","cap":"Data server core","w":1700,"h":1009},{"k":"med21","u":"img/med21.jpg","cap":"Algae tubes and the wave from below","w":1700,"h":1019},{"k":"med22","u":"img/med22.jpg","cap":"Under the wave, looking toward the storage floors","w":1700,"h":1019},{"k":"med23","u":"img/med23.jpg","cap":"Wave wrapping the algae tube facade","w":1700,"h":1019},{"k":"med24","u":"img/med24.jpg","cap":"Ground level under the wave","w":1700,"h":1019},{"k":"med25","u":"img/med25.jpg","cap":"Interior, water walls","w":1700,"h":1019}]},{"id":"weave","title":"Woven Void","kind":"Design Studio I, Complex Morphologies","term":"Fall 2025","place":"Lincoln Heights Jail, Los Angeles","by":"Jenny Wu","team":"With Sungmin Jung and Knyck Zhou","line":"Interlocked wooden joints grow into a building of studios, workshops, market and housing.","text":["We took two trapezoidal wooden pieces and joined them to form a single unit, then added a molding to the joint. The molding is not decorative. It is the facade, the internal program and the structure as well.","When two moldings are brought together they create a peculiar, almost canyon-like space. The void between the interlocking forms is not a residual area. It holds the resting areas, gathering spots and circulation of the building.","Public plazas invite the community at ground level, while the upper terraces hold spaces for education and performance."],"imgs":[{"k":"wea1","u":"img/wea1.jpg","cap":"Chunk model","w":1259,"h":1700},{"k":"wea3","u":"img/wea3.jpg","cap":"First prototype in wood","w":1700,"h":721},{"k":"wea2","u":"img/wea2.jpg","cap":"Chunk model, section side","w":1259,"h":1700},{"k":"wea5","u":"img/wea5.jpg","cap":"Facade tiles with planting","w":1291,"h":1700},{"k":"wea6","u":"img/wea6.jpg","cap":"Chunk model, planted terraces","w":1305,"h":1700},{"k":"wea11","u":"img/wea11.jpg","cap":"From component to building","w":817,"h":1700},{"k":"wea8","u":"img/wea8.jpg","cap":"Program axonometric over the existing jail","w":1267,"h":1700},{"k":"wea9","u":"img/wea9.jpg","cap":"Chunk axonometric","w":1530,"h":1680},{"k":"wea12","u":"img/wea12.jpg","cap":"Massing model","w":1700,"h":1438},{"k":"wea7","u":"img/wea7.jpg","cap":"Building section","w":1700,"h":514},{"k":"wea10","u":"img/wea10.jpg","cap":"Program distribution","w":1460,"h":730}]}],"glyphs":[{"w":124.1,"h":160.3,"d":"M116.2 8C121.3 13.1 124.1 20.1 124 27.3C123.8 80.1 54.1 80.2 54.1 133.3C54.1 140.5 51.2 147.4 46.1 152.4C41 157.5 34.1 160.3 26.9 160.3C19.7 160.2 12.9 157.3 7.8 152.2C2.8 147.1 0 140.2 0.1 133L0.1 27.3C0 20.1 2.8 13.1 7.9 8C13 2.9 19.9 0 27.1 0L97 0C104.3 0 111.2 2.9 116.2 8"},{"w":125.6,"h":162.4,"d":"M125.5 135.1C125.6 142.3 122.8 149.2 117.7 154.4C112.7 159.5 105.7 162.4 98.5 162.4L28.6 162.4C21.4 162.4 14.5 159.5 9.5 154.5C4.4 149.4 1.6 142.6 1.6 135.4C1.6 128.2 4.4 121.4 9.5 116.3C14.5 111.2 21.4 108.4 28.6 108.4C29.9 108.4 31.2 108.5 32.5 108.7C40.2 109.9 48.1 107.8 54.1 102.7C60.1 97.6 63.5 90.2 63.6 82.4C63.6 74.5 60.2 67.1 54.2 62C48.3 56.9 40.4 54.6 32.7 55.8C32.6 55.8 32.6 55.8 32.5 55.8C23.3 57.2 14 53.7 7.9 46.5C1.9 39.4 0 29.6 2.9 20.7C5.8 11.8 13.1 5.1 22.2 2.9C31.3 0.7 40.9 3.4 47.6 9.9C51.5 14.7 57.4 17.5 63.6 17.5C69.7 17.5 75.6 14.7 79.5 9.9C87.3 2.3 98.9 0 108.9 4.2C119 8.4 125.5 18.2 125.5 29.1Z"},{"w":140.1,"h":162.6,"d":"M139.9 133C140.1 145.1 132.1 155.8 120.5 159.2C108.9 162.6 96.4 157.8 90 147.6C66.9 112.4 43.7 77.2 20.5 42C15 33.8 14.5 23.1 19.2 14.3C23.8 5.5 33 0 43 0L112.9 0C120.1 0 127.1 2.9 132.1 8C137.2 13.1 140 20.1 139.9 27.3Z"},{"w":126.2,"h":160.8,"d":"M126 26.4C126.2 33.6 123.6 40.5 118.7 45.8C118.6 45.8 118.6 45.9 118.5 46C109.6 55.3 104.6 67.7 104.6 80.6C104.7 93.4 109.7 105.8 118.7 115.1C123.6 120.3 126.2 127.2 126 134.4C125.8 141.6 122.7 148.4 117.5 153.3C112.2 158.2 105.3 160.8 98.1 160.5C90.9 160.3 84.2 157.2 79.3 151.9C75.4 147.7 69.8 145.3 64.1 145.3C58.3 145.3 52.8 147.7 48.9 151.9C48.8 152 48.7 152 48.7 152.1C43.8 157.3 37 160.3 29.9 160.5C22.7 160.7 15.8 158.1 10.6 153.2C5.3 148.3 2.3 141.5 2.1 134.4C1.9 127.2 4.5 120.3 9.4 115.1C18.4 105.8 23.4 93.4 23.5 80.6C23.5 67.7 18.5 55.3 9.6 46C9.5 45.9 9.5 45.8 9.4 45.8C2 37.9 0 26.5 4.3 16.6C8.5 6.7 18.3 0.3 29.1 0.3C36.7 0.3 43.9 3.5 49 9.1C52.9 13.2 58.4 15.5 64.1 15.5C69.8 15.5 75.2 13.2 79.1 9C84 3.7 90.7 0.6 97.9 0.3C105.1 0 112.1 2.6 117.4 7.5C122.7 12.4 125.8 19.2 126 26.4"},{"w":125.6,"h":163.2,"d":"M124.7 132.2C125.6 142.2 121 151.8 112.6 157.3C104.2 162.8 93.5 163.2 84.7 158.4C75.9 153.5 70.6 144.2 70.8 134.2C71.2 116.9 66.4 99.9 56.9 85.5C47.4 71.1 33.8 59.9 17.8 53.5C17.7 53.5 17.6 53.5 17.6 53.4C8.3 49.6 1.9 41 0.9 31C0 21.1 4.7 11.4 13 5.9C21.4 0.4 32.2 0 40.9 4.9C49.7 9.7 55 19 54.8 29.1L54.8 29.1C54.4 46.4 59.3 63.4 68.8 77.8C78.3 92.2 92 103.4 108 109.8C117.3 113.6 123.7 122.2 124.7 132.2"},{"w":127.4,"h":162.5,"d":"M124 18.4C127.4 27.1 126.1 36.8 120.6 44.3C115.1 51.8 106.1 55.9 96.9 55.2C80.3 53.6 64.1 61.3 54.9 75.3C45.7 89.2 44.8 107.1 52.7 121.8C52.8 121.8 52.8 121.9 52.8 122C57.5 130.8 56.8 141.5 51.2 149.8C45.6 158 35.8 162.5 25.9 161.4C16 160.2 7.5 153.7 3.8 144.4C0.1 135.2 1.9 124.6 8.4 117C8.5 116.9 8.5 116.9 8.6 116.8C17.2 106.9 21.9 94.3 21.9 81.2C21.8 68.2 17 55.6 8.4 45.8C1.5 37.8 0 26.5 4.4 16.9C8.8 7.4 18.4 1.3 28.9 1.3C36.4 1.3 43.5 4.3 48.6 9.7C48.6 9.8 48.7 9.8 48.7 9.9C52.6 14.1 58.2 16.5 63.9 16.5C69.7 16.5 75.2 14.1 79.1 9.9C85.5 3.1 94.8 0 103.9 1.7C113.1 3.5 120.6 9.8 124 18.4"},{"w":124.1,"h":160.4,"d":"M124 133C124.1 140.2 121.3 147.2 116.1 152.4C111 157.5 104 160.4 96.7 160.3L27.4 160.3C20.1 160.4 13.1 157.5 8 152.4C2.8 147.2 0 140.2 0.1 133L0.1 27.3C0 20.1 2.8 13.1 7.9 8C13 2.9 19.9 0 27.1 0L97 0C104.3 0 111.2 2.9 116.2 8C121.3 13.1 124.1 20.1 124 27.3Z"},{"w":140.0,"h":160.4,"d":"M139.9 133C140 140.2 137.2 147.2 132 152.4C126.9 157.5 119.9 160.4 112.6 160.3L43.3 160.3C36.1 160.3 29.2 157.6 24 152.5C18.9 147.5 16 140.6 16 133.4C15.9 126.2 18.8 119.3 23.8 114.2C28.9 109.1 35.8 106.3 43 106.3L71.2 106.3C75.1 106.3 78.8 104.7 81.6 101.9C84.4 99.2 85.9 95.4 85.9 91.5L85.9 27.3C85.9 20.1 88.7 13.1 93.7 8C98.8 2.9 105.7 0 112.9 0C120.1 0 127.1 2.9 132.1 8C137.2 13.1 140 20.1 139.9 27.3Z"},{"w":124.0,"h":161.7,"d":"M124 27.7L124 134C124 140.2 121.8 146.2 117.9 151C114 155.8 108.5 159.1 102.4 160.4C96.4 161.7 90 160.8 84.5 157.9C79 155.1 74.7 150.4 72.2 144.7C72.2 144.7 72.2 144.6 72.1 144.6C70.4 140.5 66.4 137.9 61.9 137.9C57.5 137.9 53.5 140.6 51.8 144.7C49.3 150.4 44.9 155.1 39.4 157.9C33.9 160.8 27.6 161.7 21.5 160.4C15.4 159.1 10 155.8 6.1 151C2.1 146.2 0 140.2 0 134L0 27.7C0 21.5 2.1 15.5 6.1 10.6C10 5.8 15.4 2.5 21.5 1.3C27.6 0 33.9 0.9 39.4 3.7C44.9 6.6 49.3 11.2 51.8 16.9C53.5 21.1 57.5 23.7 61.9 23.8C66.4 23.8 70.4 21.1 72.1 17.1C72.2 17 72.2 17 72.2 16.9C74.7 11.3 79 6.6 84.5 3.7C90 0.9 96.4 0 102.4 1.3C108.5 2.5 114 5.8 117.9 10.6C121.8 15.5 124 21.5 124 27.7"},{"w":126.7,"h":163.2,"d":"M124.4 133.4C124.9 142.5 120.7 151.2 113.3 156.6C106 162 96.4 163.2 87.8 160C79.3 156.7 73 149.4 71.1 140.5C70.1 136.5 66.6 133.8 62.5 133.8C58.4 133.8 54.9 136.5 53.9 140.5C52 149.3 45.7 156.6 37.3 159.9C28.8 163.2 19.3 162 11.9 156.8C4.5 151.6 0.2 143 0.5 133.9C0.8 124.9 5.6 116.6 13.3 111.8C22.5 106 31 99 38.4 91.1C41 88.3 42.4 84.6 42.3 80.8C42.3 77 40.8 73.4 38.1 70.7C31 63.4 23 57.1 14.2 52C6.3 47.5 1.1 39.3 0.6 30.1C0 21 4.1 12.2 11.4 6.8C18.8 1.4 28.4 0 36.9 3.2C45.5 6.4 51.8 13.7 53.8 22.6C54.8 26.6 58.3 29.4 62.4 29.5C66.5 29.5 70.1 26.7 71.1 22.8C72.4 16.7 75.7 11.3 80.5 7.5C85.3 3.6 91.3 1.5 97.5 1.5C109.5 1.5 120.1 9.5 123.4 21.1C126.7 32.7 121.9 45.1 111.7 51.5C102.5 57.3 94 64.2 86.6 72.2C84 75 82.6 78.6 82.6 82.4C82.7 86.2 84.2 89.9 86.9 92.6C94.1 99.9 102.2 106.3 111.1 111.4C119 116 124 124.3 124.4 133.4"},{"w":124.0,"h":54.1,"d":"M116.1 8C121.2 13.1 124 20 124 27.1C124 34.3 121.1 41.2 115.9 46.2C110.8 51.3 103.9 54.1 96.7 54L27.3 54C20.2 54.1 13.2 51.3 8.1 46.2C3 41.2 0.1 34.3 0 27.1C0 20 2.8 13.1 7.9 8C13 2.9 19.8 0 27 0L97 0C104.2 0 111.1 2.9 116.1 8"},{"w":54.2,"h":160.3,"d":"M54.1 133C54.2 140.2 51.3 147.1 46.3 152.3C41.2 157.4 34.3 160.3 27.1 160.3C19.9 160.3 13 157.4 7.9 152.3C2.8 147.1 0 140.2 0.1 133L0.1 27.3C0 20.1 2.8 13.1 7.9 8C13 2.9 19.9 0 27.1 0C34.3 0 41.2 2.9 46.3 8C51.3 13.1 54.2 20.1 54.1 27.3Z"},{"w":126.9,"h":162.6,"d":"M119.6 115.9C124.7 122.1 126.9 130.1 125.5 138C124.1 145.9 119.3 152.7 112.4 156.7C105.4 160.7 97.1 161.4 89.6 158.6C89.5 158.6 89.5 158.6 89.4 158.5C72.9 152.3 54.7 152.3 38.2 158.6C27.3 162.6 15 159.1 7.8 150C0.6 140.9 0 128.2 6.4 118.5C6.4 118.4 6.4 118.4 6.5 118.3C14 107 18.1 93.6 18 80C18 66.4 14 53.1 6.4 41.8C0.9 33.5 0.5 22.9 5.2 14.1C9.9 5.4 19.1 0 29 0C38.9 0 48 5.4 52.7 14.1C57.4 22.9 57 33.5 51.6 41.8C39.6 59.6 36.6 82 43.5 102.3C45.4 107.7 50.2 111.6 55.9 112.2C67.2 113.5 78.7 112 89.4 108C89.5 108 89.5 108 89.6 107.9C92.6 106.8 95.7 106.3 98.9 106.3C106.9 106.3 114.5 109.8 119.6 115.9"},{"w":124.0,"h":160.3,"d":"M116 7.9C121.1 13 124 19.8 124 27C124 34.2 121.1 41 116 46.1C111 51.1 104.1 54 97 54C90 54 83.4 56.7 78.5 61.6C73.6 66.5 70.8 73.2 70.8 80.1C70.8 87.1 73.6 93.7 78.5 98.6C83.4 103.5 90 106.3 97 106.3C104.1 106.3 111 109.1 116 114.2C121.1 119.2 124 126.1 124 133.3C124 140.4 121.1 147.3 116 152.4C111 157.4 104.1 160.3 97 160.3L27 160.3C19.8 160.3 13 157.4 7.9 152.4C2.8 147.3 0 140.4 0 133.3L0 27C0 19.8 2.8 13 7.9 7.9C13 2.8 19.8 0 27 0L97 0C104.1 0 111 2.8 116 7.9"},{"w":124.0,"h":160.3,"d":"M124 27L124 133.3C124 140.4 121.1 147.3 116 152.4C111 157.4 104.1 160.3 97 160.3C89.8 160.3 82.9 157.4 77.9 152.4C72.8 147.3 70 140.4 70 133.3L70 80.1C70 75.7 66.3 72.1 61.9 72.1C57.4 72.2 53.9 75.9 54 80.3L54 133.3C54 140.4 51.1 147.3 46.1 152.4C41 157.4 34.2 160.3 27 160.3C19.8 160.3 13 157.4 7.9 152.4C2.8 147.3 0 140.4 0 133.3L0 27C0 19.8 2.8 13 7.9 7.9C13 2.8 19.8 0 27 0C32.2 0 37.4 1.5 41.8 4.4C53.9 12.6 69.8 12.7 82 4.5C82 4.5 82.1 4.4 82.2 4.4C86.6 1.5 91.7 0 97 0C104.1 0 111 2.8 116 7.9C121.1 13 124 19.8 124 27"},{"w":124.1,"h":160.7,"d":"M124 133C124.1 139.9 121.6 146.5 116.9 151.6C112.3 156.6 105.9 159.7 99 160.2C92.2 160.7 85.4 158.6 80 154.3C74.7 149.9 71.2 143.7 70.3 136.9C61.9 80.3 0.3 80.1 0.1 27.3C0 20.1 2.8 13.2 7.8 8.1C12.9 3 19.7 0.1 26.9 0C34.1 0 41 2.8 46.1 7.9C51.2 13 54.1 19.9 54.1 27C54.1 80.1 123.8 80.2 124 133"},{"w":124.0,"h":160.3,"d":"M70 103.3L70 56.9C70 55.3 68.6 54 67 54L56.9 54C55.3 54 54 55.3 54 56.9L54 103.3C54 105 55.3 106.3 56.9 106.3L67 106.3C68.6 106.3 70 105 70 103.3M124 27L124 133.3C124 140.4 121.1 147.3 116.1 152.4C111 157.4 104.1 160.3 97 160.3L27 160.3C19.8 160.3 13 157.4 7.9 152.4C2.8 147.3 0 140.4 0 133.3L0 27C0 19.8 2.8 13 7.9 7.9C13 2.8 19.8 0 27 0L97 0C104.1 0 111 2.8 116.1 7.9C121.1 13 124 19.8 124 27"},{"w":127.5,"h":161.1,"d":"M122.8 14.2C127.5 23 127 33.6 121.5 41.9C98.2 77.3 74.9 112.7 51.6 148.1C47.5 154.4 40.8 158.7 33.4 159.9C25.9 161.1 18.3 159.2 12.3 154.5C6.4 149.8 2.7 142.8 2.1 135.3C1.6 127.7 4.2 120.3 9.4 114.8C9.4 114.7 9.5 114.7 9.6 114.6C18.5 105.3 23.4 92.9 23.4 80.1C23.4 67.2 18.4 54.8 9.5 45.6C2.1 37.8 0 26.3 4.3 16.3C8.5 6.4 18.3 0 29.1 0C35.4 0 41.5 2.2 46.4 6.3C51.2 10.5 57.5 12.8 63.9 12.9C70.4 12.9 76.6 10.6 81.5 6.4C81.6 6.4 81.7 6.3 81.8 6.2C86.6 2.2 92.7 0 99 0C109 0 118.1 5.5 122.8 14.2"},{"w":126.2,"h":164.8,"d":"M123.5 130.6C125 138.5 122.9 146.6 117.8 152.7C112.7 158.9 105.1 162.5 97.1 162.5C89.1 162.6 81.6 159.1 76.4 153C76.3 153 76.3 152.9 76.2 152.8C72.7 148.6 67.5 146.2 61.9 146.2C56.4 146.2 51.2 148.7 47.6 152.9C40.3 161.6 28.4 164.8 17.7 160.9C7.1 157 0 146.9 0 135.5L0 29.3C0 17.9 7.1 7.8 17.7 3.9C28.4 0 40.3 3.2 47.6 11.9C51.2 16.1 56.4 18.6 61.9 18.6C67.5 18.6 72.7 16.2 76.2 11.9L76.4 11.8C81.5 5.7 89 2.2 97 2.2C109.2 2.2 119.9 10.5 123 22.3C126.2 34.1 121 46.6 110.4 52.7C99.7 58.7 93 70 93 82.3C92.9 94.6 99.5 106 110.2 112L110.3 112C117.2 116 122.1 122.8 123.5 130.6"},{"w":124,"h":160.3,"d":"M116.1 114.2C121.2 119.3 124.0 126.2 124.0 133.4C123.9 140.6 121.0 147.5 115.9 152.5C110.8 157.6 103.9 160.4 96.7 160.3L27.3 160.3C20.0 160.4 13.0 157.5 7.9 152.4C2.8 147.2 -0.1 140.2 0.0 133L0.0 27.3C-0.1 20.1 2.7 13.1 7.8 8C12.9 2.9 19.8 0 27.0 0L97.0 0C104.1 0 111.0 2.9 116.1 8C121.2 13.1 124.0 20 124.0 27.1C123.9 34.3 121.0 41.2 115.9 46.2C110.8 51.3 103.9 54.1 96.7 54C85.4 54 74.1 54 62.9 54C58.0 54 54.0 58 54.0 62.8L54.0 97.4C54.0 102.3 58.0 106.3 62.9 106.3L97.0 106.3C104.1 106.3 111.0 109.1 116.1 114.2"},{"w":127.1,"h":160.8,"d":"M120.1 10.9C125.2 17.4 127.1 26 125 34C123.1 42.1 117.5 48.8 109.9 52.2C102.3 55.6 93.6 55.3 86.2 51.4C75.9 45.7 63.3 45.8 53.1 51.8C42.8 57.8 36.6 68.7 36.5 80.5C36.4 92.4 42.6 103.3 52.8 109.4C62.9 115.5 75.6 115.7 86 110.1C86 110.1 86.1 110 86.1 110C90.1 107.9 94.4 106.8 98.8 106.8C106 106.8 112.9 109.7 117.9 114.7C123 119.8 125.8 126.7 125.8 133.8C125.8 141 123 147.8 117.9 152.9C112.9 158 106 160.8 98.8 160.8L28.9 160.8C18.4 160.8 8.9 154.8 4.5 145.3C0 135.8 1.4 124.7 8.1 116.6C8.2 116.5 8.2 116.4 8.3 116.4C16.8 106.4 21.4 93.7 21.4 80.6C21.3 67.5 16.7 54.8 8.1 44.8C3.6 39.3 1.4 32.2 2 25.1C2.6 18 6.1 11.4 11.6 6.8C17.1 2.2 24.2 0 31.3 0.6C38.5 1.3 45 4.7 49.6 10.2C53.1 14.5 58.3 17 63.8 17C69.3 17 74.5 14.6 78 10.3C78.1 10.3 78.1 10.2 78.2 10.2C83.3 4.1 90.9 0.5 98.8 0.5C107.2 0.5 115 4.4 120.1 10.9"},{"w":128.3,"h":161.3,"d":"M119.5 9.8C123.9 14.9 126.3 21.5 126.1 28.3C125.9 35.1 123.2 41.6 118.4 46.5C109.3 55.5 104.2 67.8 104.1 80.6C104.1 93.4 109.2 105.7 118.2 114.7C118.3 114.8 118.4 114.9 118.4 114.9C126.2 122.8 128.3 134.7 123.8 144.8C119.3 155 109 161.3 98 160.8C86.9 160.3 77.2 153.1 73.6 142.6C70 132.2 73.2 120.5 81.6 113.3C81.6 113.3 81.7 113.3 81.7 113.2C90.4 105.9 93.6 93.8 89.6 83.1C85.7 72.4 75.5 65.3 64.1 65.4C52.7 65.4 42.5 72.5 38.6 83.3C34.8 94 38 106 46.7 113.3C55.1 120.5 58.3 132.2 54.7 142.6C51.1 153.1 41.4 160.3 30.3 160.8C19.3 161.3 9 155 4.5 144.8C0 134.7 2.1 122.8 9.9 114.9C10 114.9 10 114.8 10.1 114.7C19.1 105.7 24.2 93.4 24.2 80.6C24.2 67.8 19 55.5 9.9 46.5C2.3 38.7 0.1 27.1 4.3 17.1C8.5 7.1 18.3 0.6 29.2 0.6C34.9 0.6 40.5 2.4 45.2 5.8C56.3 14.3 71.8 14.3 83 5.9C88.4 1.9 95.2 0 102 0.7C108.7 1.4 115 4.7 119.5 9.8"},{"w":126.2,"h":162.7,"d":"M120.6 12.7C124.7 18.6 126.2 25.9 124.8 33C123.4 40 119.3 46.2 113.4 50.3C113.3 50.3 113.3 50.3 113.2 50.3C93.6 63.4 77.7 81.3 67.1 102.4C65.4 105.8 66.1 109.9 68.8 112.6C71.5 115.3 75.7 116 79.1 114.2C80.4 113.5 81.7 112.8 83 111.9C91.2 106.2 102 105.6 110.8 110.2C119.7 114.9 125.3 124.1 125.3 134.1C125.3 144.2 119.7 153.4 110.8 158C102 162.7 91.2 162.1 83 156.4C71.1 148.2 55.3 148.2 43.5 156.5C37.6 160.5 30.3 162 23.2 160.6C16.2 159.3 10 155.2 5.9 149.2C1.9 143.3 0.4 136 1.8 129C3.2 121.9 7.3 115.7 13.3 111.7C32.9 98.7 48.9 80.7 59.5 59.6C61.2 56.2 60.5 52.1 57.8 49.4C55.1 46.7 50.9 46 47.5 47.8C46.1 48.5 44.8 49.3 43.5 50.2C36.4 55 27.4 56.2 19.4 53.3C11.3 50.5 5 44 2.5 35.8C0 27.6 1.5 18.7 6.6 11.8C11.7 4.9 19.8 0.9 28.3 0.9C33.7 0.9 39 2.5 43.5 5.5C55.3 13.8 71.1 13.8 83 5.6C88.9 1.5 96.2 0 103.2 1.3C110.3 2.6 116.6 6.7 120.6 12.7"},{"w":124.0,"h":57.5,"d":"M108.9 4.5C118.1 9.1 124 18.5 124 28.8C124 39.1 118.1 48.5 108.9 53C99.6 57.5 88.6 56.4 80.5 50.1C75.2 46.1 68.7 43.8 62 43.8C55.3 43.8 48.8 46.1 43.5 50.2C35.3 56.4 24.3 57.5 15.1 53C5.8 48.5 0 39.1 0 28.8C0 18.5 5.8 9.1 15.1 4.5C24.3 0 35.3 1.1 43.5 7.4C48.8 11.5 55.3 13.7 62 13.7C68.7 13.7 75.2 11.5 80.5 7.4C88.6 1.1 99.6 0 108.9 4.5"}]};</script>
+<script>tpl=document.getElementById('page').content;root=document.getElementById('site');app=new Component({});app.state.open=fromHash();draw();</script>
+</body>
+</html>
